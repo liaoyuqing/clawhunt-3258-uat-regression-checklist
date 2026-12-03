@@ -1,18 +1,17 @@
 AC 编号 | 检查项 | 期望值 | 实测值 | 证据文件
-AC-1 | 回归验证清单主文件存在且可被 openpyxl 打开 | 文件存在且含两个工作表 | 文件存在（14545 字节），工作表=[回归验证清单, 自动化覆盖汇总] | 回归验证清单.xlsx, docs/checks/verify-run.log
-AC-2 | 核心场景数量 | >=9 | 21 条 | docs/checks/verify-run.log (scenario_count_at_least_9), docs/checks/checklist-dump.log
-AC-3 | 每个场景标注自动化或人工 | 全部行非空且取值合法 | 21 行全部非空；自动化 9 条、人工 12 条 | docs/checks/verify-run.log (mode_filled_and_valid)
-AC-4 | 每个场景写明最少步骤 | 全部行非空 | 21 行全部非空，空行 0 | docs/checks/verify-run.log (min_steps_not_empty)
-AC-5 | 每个场景写明预期结果 | 全部行非空 | 21 行全部非空，空行 0 | docs/checks/verify-run.log (expected_result_not_empty)
-AC-6 | 覆盖 9 个模块且每模块至少 1 个场景 | 9 模块齐全 | 9 模块齐全；每模块场景数 1 至 3；模块场景数合计 21 | docs/checks/verify-run.log (all_9_modules_present, each_module_has_scenario)
-AC-7 | 自动化覆盖单独成列并标注 | 每行已填且取值合法 | 21 行均为已覆盖/部分覆盖/未覆盖之一，无空格 | docs/checks/verify-run.log (automation_coverage_filled)
-AC-8 | 自动化覆盖汇总统计 | 与主表口径一致 | 合计行 21/9/12 与主表一致；9 个模块行场景数均 >=1 | docs/checks/verify-run.log (summary_totals_match_main_table, summary_module_rows)
-AC-9 | Excel 由 openpyxl 生成 | 可复现 | scripts/generate_checklist.py 实跑退出码 0，输出 21 场景 / 9 模块 | docs/checks/generate-run.log
-AC-10 | 校验脚本 PASS 打印 VERIFY_OK 并退 0 | VERIFY_OK，退出码 0 | VERIFY_OK，退出码 0，13 项断言、0 失败 | docs/checks/verify-run.log
-AC-11 | 必填列齐全 | 场景编号/模块/场景名称/自动化或人工/最少步骤/预期结果 均存在 | 6 个必需列全部存在，缺失 0 | docs/checks/verify-run.log (required_columns_present)
-AC-12 | 场景编号唯一 | 无重复 | 重复 0 | docs/checks/verify-run.log (scenario_id_unique)
-AC-13 | 禁用词扫描 | 0 命中 | 0 命中（SCAN_OK，退出码 0，扫描 12 个文本文件） | docs/checks/scan.log
-AC-14 | 私有地址/密钥/长提交号扫描 | 0 命中 | 0 命中（SCAN_OK，退出码 0） | docs/checks/scan.log
-AC-15 | 仅使用虚构示例数据 | 无真实主体信息 | 账号/会员/合同/活动/需求均为虚构演示标识，全清单 21 行 | docs/checks/checklist-dump.log
-AC-16 | 仓库匿名可读 | README 与关键文件 HTTP 200，private=false | 12 个关键文件全部 HTTP 200；仓库元信息 private=false、默认分支 main | docs/checks/repo-status.log
-AC-17 | 根目录文件与 deliverables 副本一致 | sha256 一致 | 校验脚本比对一致 | docs/checks/verify-run.log (deliverables_copy_identical)
+AC-1 平台验收标准1 | 核心场景不少于 9 个 | >=9 | 21 条 | docs/checks/verify-run.log (scenario_count_at_least_9), docs/checks/checklist-dump.log
+AC-2 平台验收标准2 | 每个场景标注自动化或人工 | 每行已填 | 21 行全部已填；取值仅「自动化」9 条、「人工」12 条 | docs/checks/verify-run.log (mode_filled_and_valid), docs/checks/checklist-dump.log
+AC-3 平台验收标准3 | 每个场景写明最少步骤与预期结果 | 两列均非空 | 最少步骤空行 0；预期结果空行 0 | docs/checks/verify-run.log (min_steps_not_empty, expected_result_not_empty)
+AC-4 订单额外要求 | 覆盖 9 个模块且每模块至少 1 个场景 | 9 模块齐全 | 9 模块齐全；每模块场景数 1 至 3；合计 21 | docs/checks/verify-run.log (all_9_modules_present, each_module_has_scenario)
+AC-5 订单额外要求 | Excel 由 openpyxl 生成且列含场景编号/模块/场景名称/自动化或人工/最少步骤/预期结果 | 必需列齐全 | 6 个必需列全部存在，缺失 0 | docs/checks/generate-run.log, docs/checks/verify-run.log (required_columns_present)
+AC-6 订单额外要求 | 自动化覆盖单独一列并汇总统计 | 单列 + 汇总表 | 「自动化覆盖」独立成列（21 行全部已填）；汇总表含模块统计、总体统计、用例对应关系 | docs/checks/verify-run.log (automation_coverage_filled), docs/checks/checklist-dump.log
+AC-7 订单额外要求 | verify.py 断言场景数、自动化或人工已填、最少步骤与预期结果非空、9 模块齐全 | 全部断言通过 | 13 项断言、0 失败 | docs/checks/verify-run.log
+AC-8 订单额外要求 | PASS 打印 VERIFY_OK 并退出 0 | VERIFY_OK 且退出码 0 | 输出 VERIFY_OK，退出码 0 | docs/checks/verify-run.log
+AC-9 订单额外要求 | 实跑输出写 docs/checks/verify-run.log | 文件存在且含实跑输出 | 文件存在，含命令行、退出码与 13 行断言结果 | docs/checks/verify-run.log
+AC-10 交付卫生 | 场景编号唯一 | 重复 0 | 重复 0 | docs/checks/verify-run.log (scenario_id_unique)
+AC-11 交付卫生 | 根目录文件与 deliverables 副本一致 | sha256 一致 | 一致 | docs/checks/verify-run.log (deliverables_copy_identical)
+AC-12 交付卫生 | 禁用词扫描 0 命中 | 0 | 0（SCAN_OK，退出码 0，扫描 12 个文本文件） | docs/checks/scan.log
+AC-13 交付卫生 | 私有地址/密钥/40 位提交号扫描 0 命中 | 0 | 0（SCAN_OK，退出码 0） | docs/checks/scan.log
+AC-14 交付卫生 | 仅用虚构示例数据且不出现客户名称 | 符合 | 账号、会员、合同、活动、需求均为虚构演示标识 | docs/checks/checklist-dump.log
+AC-15 交付卫生 | 仓库匿名可读 | README 与关键文件 HTTP 200，private=false | 15 个关键文件全部 HTTP 200；仓库元信息 private=false、默认分支 main | docs/checks/repo-status.log
+AC-16 交付卫生 | 证据目录逐条 AC 至少一行 | 每条 AC 一行 | 本文件 16 行，逐条 AC 各一行 | docs/checks/ac-states.log
