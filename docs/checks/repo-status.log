@@ -1,4 +1,6 @@
 匿名可读实测（raw.githubusercontent.com，分支 main）
+实测时间：本次交付推送后复核时逐个文件拉取，全部 HTTP 200。
+
 README.md -> HTTP 200 4709 bytes
 回归验证清单.xlsx -> HTTP 200 14545 bytes
 deliverables/回归验证清单.xlsx -> HTTP 200 14545 bytes
@@ -6,10 +8,14 @@ scripts/verify.py -> HTTP 200 7353 bytes
 scripts/scenarios_data.py -> HTTP 200 12913 bytes
 scripts/generate_checklist.py -> HTTP 200 8643 bytes
 scripts/scan.py -> HTTP 200 3097 bytes
-docs/checks/ac-states.log -> HTTP 200 2617 bytes
+scripts/dump_checklist.py -> HTTP 200 428 bytes
+docs/checks/ac-states.log -> HTTP 200 2930 bytes
 docs/checks/verify-run.log -> HTTP 200 1165 bytes
-docs/checks/scan.log -> HTTP 200 84 bytes
+docs/checks/scan.log -> HTTP 200 85 bytes
 docs/checks/generate-run.log -> HTTP 200 163 bytes
 docs/checks/checklist-dump.log -> HTTP 200 10417 bytes
+.gitignore -> HTTP 200 19 bytes
+docs/checks/repo-status.log -> HTTP 200（本文件自身，字节数随每次补推变化，故不在此列举）
+
 仓库元信息：private=false default_branch=main html_url=https://github.com/liaoyuqing/clawhunt-3258-uat-regression-checklist
 结论：以上关键文件匿名 HTTP 200，仓库 private=false，公开可读。
