@@ -1,0 +1,22 @@
+$ python scripts/verify.py
+exit_code: 0
+----
+[PASS] workbook_exists | expected=存在 | actual=存在 
+[PASS] deliverables_copy_identical | expected=sha256 一致 | actual=一致 
+[PASS] required_columns_present | expected=0 缺失 | actual=0 缺失 []
+[PASS] scenario_count_at_least_9 | expected=>=9 | actual=21 
+[PASS] mode_filled_and_valid | expected=0 行异常 | actual=0 行异常 []
+[PASS] min_steps_not_empty | expected=0 行为空 | actual=0 行为空 []
+[PASS] expected_result_not_empty | expected=0 行为空 | actual=0 行为空 []
+[PASS] automation_coverage_filled | expected=0 行异常 | actual=0 行异常 []
+[PASS] all_9_modules_present | expected=0 缺失 | actual=0 缺失 []
+[PASS] each_module_has_scenario | expected=0 模块为空 | actual=0 模块为空 []
+[PASS] scenario_id_unique | expected=0 重复 | actual=0 重复 []
+[PASS] summary_totals_match_main_table | expected=总数/自动化/人工=21/9/12 | actual=总数/自动化/人工=21/9/12 
+[PASS] summary_module_rows | expected=9 行且每行场景数>=1 | actual=9 行 
+checks_total: 13
+checks_failed: 0
+scenarios: 21
+modules: 9
+automation: 9 manual: 12
+VERIFY_OK

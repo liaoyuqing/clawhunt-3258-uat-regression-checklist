@@ -1,0 +1,6 @@
+$ python scripts/scan.py
+exit_code: 0
+----
+scanned_files: 7
+scan_hits: 0
+SCAN_OK

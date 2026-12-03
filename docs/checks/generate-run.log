@@ -1,0 +1,6 @@
+$ python scripts/generate_checklist.py
+exit_code: 0
+----
+scenarios: 21
+modules: 9
+saved: E:\AI接单\Clawhunt-3\delivery\work\3258\repo\回归验证清单.xlsx
